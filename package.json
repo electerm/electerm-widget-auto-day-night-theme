@@ -1,0 +1,83 @@
+{
+  "name": "electerm-widget-auto-day-night-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Switch the terminal between a light daytime palette and a dark nighttime palette at two local hours.",
+  "author": "Electerm",
+  "homepage": "https://github.com/electerm/electerm-widget-auto-day-night-theme",
+  "tags": [
+    "terminal",
+    "theme",
+    "day-night",
+    "schedule",
+    "light",
+    "dark"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "electerm": {
+    "id": "auto-day-night-theme",
+    "name": "Auto Day/Night Theme",
+    "description": "Switch the terminal between a light daytime palette and a dark nighttime palette at two local hours.",
+    "version": "1.0.0",
+    "type": "instance",
+    "singleInstance": true,
+    "autoRun": true,
+    "persist": true,
+    "configs": [
+      {
+        "name": "dayStart",
+        "label": "Day starts at",
+        "type": "number",
+        "description": "Switch to the light palette at this hour. Enter a local hour from 0 to 23.",
+        "required": true,
+        "default": 7
+      },
+      {
+        "name": "nightStart",
+        "label": "Night starts at",
+        "type": "number",
+        "description": "Switch to the dark palette at this hour. Equal start times keep night mode on. Enter a local hour from 0 to 23.",
+        "required": true,
+        "default": 19
+      },
+      {
+        "name": "autoRun",
+        "label": "Start with Electerm",
+        "type": "boolean",
+        "description": "Apply these settings whenever Electerm starts.",
+        "default": true
+      }
+    ],
+    "assets": {
+      "js": [
+        "theme.js"
+      ],
+      "settings": [
+        "dayStart",
+        "nightStart"
+      ]
+    },
+    "i18n": {
+      "zh_cn": {
+        "name": "自动昼夜主题",
+        "description": "按当地时间在浅色日间配色和深色夜间配色之间自动切换。",
+        "configs": {
+          "dayStart": {
+            "label": "日间开始时间",
+            "description": "从此时开始使用浅色配色。请填写当地时间的整点数（0 至 23）。"
+          },
+          "nightStart": {
+            "label": "夜间开始时间",
+            "description": "从此时开始使用深色配色。两个时间相同时全天使用夜间配色。请填写当地时间的整点数（0 至 23）。"
+          },
+          "autoRun": {
+            "label": "随 Electerm 启动",
+            "description": "每次启动 Electerm 时自动应用这些设置。"
+          }
+        }
+      }
+    }
+  }
+}
